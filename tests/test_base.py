@@ -22,7 +22,7 @@ class BaseTestCase:
     def setup_method(self, method):
         conn.flushdb()
 
-        self.flask_app = Flask("Test App")
+        self.flask_app = Flask(__name__)
         self.flask_app_admin = Admin(self.flask_app, url="/")
         self.flask_app_admin.add_view(
             TaskTigerView(tiger, name="TaskTiger", endpoint="tasktiger")
