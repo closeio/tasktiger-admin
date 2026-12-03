@@ -31,14 +31,6 @@ jobs:
         python-version: ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
         os: ['ubuntu-26.04']
         redis-version: [4, 5, 6, 7]
-        # The legacy Werkzeug pin uses ast.Str, which was removed in 3.14.
-        include:
-          - python-version: '3.12'
-            requirements: requirements-test-modern.txt
-          - python-version: '3.13'
-            requirements: requirements-test-modern.txt
-          - python-version: '3.14'
-            requirements: requirements-test-modern.txt
       # Do not cancel any jobs when a single job fails
       fail-fast: false
     name: Python ${{ matrix.python-version }} on ${{ matrix.os }} with Redis ${{ matrix.redis-version }}
@@ -59,9 +51,8 @@ jobs:
         uses: actions/checkout@v2
 
       - name: Install dependencies
-        env:
-          TEST_REQUIREMENTS: ${{ matrix.requirements || 'requirements.txt' }}
-        run: pip install -r "$TEST_REQUIREMENTS" -r requirements-test.txt
+        run: |
+          pip install -r requirements.txt -r requirements-test.txt
 
       - name: Run tests
         run: pytest
